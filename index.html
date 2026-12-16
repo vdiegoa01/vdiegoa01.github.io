@@ -69,7 +69,7 @@
 <script>
 /* =====================================================
    ✏️  EDITA AQUÍ LOS DATOS DE TU JUEGO
-   Los archivos (fotos y vídeo) deben estar en la MISMA
+   Los archivos (fotos y vídeos) deben estar en la MISMA
    carpeta que este HTML (o en una subcarpeta, ej: "media/foto1.jpg").
    ===================================================== */
 const JUEGO = {
@@ -83,10 +83,10 @@ const JUEGO = {
 
   imagenCapsula: "MenuWLS.png",
 
+  // Lista de vídeos (puedes poner uno o varios, con su extensión)
   videos: ["VideoPrueba.mp4", "VideoPrueba2.mp4"],
-  videoPortada: "",         // miniatura del vídeo (opcional). Si lo dejas vacío se usa un fotograma del vídeo
 
-  imagenes: ["Menu.png","Seleccion.png","Juego1.png","Juego2.png"], 
+  imagenes: ["Menu.png","Seleccion.png","Juego1.png","Juego2.png"],
 
   caracteristicas: ["Un jugador"],
   idiomas: ["Español"]
@@ -159,7 +159,7 @@ $("capsula").src = JUEGO.imagenCapsula || placeholder(0,460,215);
 
 JUEGO.generos.forEach(g=>{ const s=document.createElement("span"); s.className="tag"; s.textContent=g; $("tags").appendChild(s); });
 
-const iconos={"un jugador":"👤","multijugador":"👥"};
+const iconos={"un jugador":"👤"};
 JUEGO.caracteristicas.forEach(c=>{
   const ic=Object.keys(iconos).find(k=>c.toLowerCase().includes(k));
   const d=document.createElement("div"); d.className="feat";
@@ -172,7 +172,7 @@ JUEGO.idiomas.forEach(l=>{
   tr.firstChild.textContent=l; $("langs").appendChild(tr);
 });
 
-// Galería: vídeo local primero + imágenes locales
+// Galería: vídeos locales primero + imágenes locales
 const items=[];
 (JUEGO.videos||[]).forEach(v=>items.push({t:"mp4",src:v,thumb:""}));
 const imgs = JUEGO.imagenes.length ? JUEGO.imagenes : [0,1,2,3,4].map(n=>placeholder(n));
@@ -186,8 +186,8 @@ function mostrar(i){
 }
 items.forEach((it,i)=>{
   const d=document.createElement("div"); d.className="thumb";
-  if(it.t==="mp4" && !it.thumb) d.innerHTML=`<video src="${it.src}#t=0.5" preload="metadata" muted></video><div class="play"></div>`;
-  else d.innerHTML=`<img src="${it.thumb}" alt="">${it.t==="mp4"?'<div class="play"></div>':''}`;
+  if(it.t==="mp4") d.innerHTML=`<video src="${it.src}#t=0.5" preload="metadata" muted></video><div class="play"></div>`;
+  else d.innerHTML=`<img src="${it.thumb}" alt="">`;
   d.onclick=()=>mostrar(i); $("thumbs").appendChild(d);
 });
 mostrar(0);
