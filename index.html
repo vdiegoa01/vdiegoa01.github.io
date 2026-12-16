@@ -83,7 +83,7 @@ const JUEGO = {
 
   imagenCapsula: "MenuWLS.png",
 
-  videoArchivo: "VideoPrueba.mp4", "VideoPrueba2",         // tu vídeo, ej: "trailer.mp4"
+  videos: ["VideoPrueba.mp4", "VideoPrueba2.mp4"],
   videoPortada: "",         // miniatura del vídeo (opcional). Si lo dejas vacío se usa un fotograma del vídeo
 
   imagenes: ["Menu.png","Seleccion.png","Juego1.png","Juego2.png"], 
@@ -174,7 +174,7 @@ JUEGO.idiomas.forEach(l=>{
 
 // Galería: vídeo local primero + imágenes locales
 const items=[];
-if(JUEGO.videoArchivo) items.push({t:"mp4",src:JUEGO.videoArchivo,thumb:JUEGO.videoPortada||""});
+(JUEGO.videos||[]).forEach(v=>items.push({t:"mp4",src:v,thumb:""}));
 const imgs = JUEGO.imagenes.length ? JUEGO.imagenes : [0,1,2,3,4].map(n=>placeholder(n));
 imgs.forEach(s=>items.push({t:"img",src:s,thumb:s}));
 
